@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>제주 여행 경험 설문 · Jeju Travel Survey</title>
+<style>
+  :root{
+    --tangerine:#F58A1F; --tangerine-d:#D96F08; --tangerine-l:#FFF0DC;
+    --ocean:#1F8A9E; --ocean-l:#E3F4F7;
+    --basalt:#2B2F33; --basalt-2:#5B6168; --line:#E4DED3;
+    --sand:#FBF7F0; --white:#fff; --canola:#F7D23E;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+    background:var(--sand); color:var(--basalt); line-height:1.5;
+  }
+  .app{max-width:520px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;position:relative;overflow:hidden}
+  /* wave decoration */
+  .wave{position:absolute;left:0;right:0;bottom:0;height:140px;z-index:0;pointer-events:none}
+  .wave svg{width:100%;height:100%;display:block}
+
+  header{position:sticky;top:0;z-index:5;background:var(--sand);padding:max(14px,env(safe-area-inset-top)) 20px 10px}
+  .topline{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--basalt-2);margin-bottom:8px;min-height:18px}
+  .brand{font-weight:700;color:var(--tangerine-d);letter-spacing:.02em}
+  .bar{height:10px;background:#EADFCB;border-radius:99px;overflow:hidden}
+  .bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--tangerine),var(--canola));border-radius:99px;transition:width .35s ease}
+
+  main{flex:1;position:relative;z-index:1;padding:18px 20px 150px}
+  .screen{animation:in .3s ease}
+  @keyframes in{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+  .back .screen{animation-name:inb}
+  @keyframes inb{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+
+  .part{display:inline-block;font-size:12px;font-weight:700;color:var(--ocean);background:var(--ocean-l);padding:4px 10px;border-radius:99px;margin-bottom:12px}
+  h1{font-size:24px;line-height:1.35;margin:0 0 6px;word-break:keep-all}
+  .hint{font-size:14px;color:var(--basalt-2);margin:0 0 18px}
+
+  .opt{
+    display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+    background:var(--white);border:2px solid var(--line);border-radius:16px;
+    padding:15px 16px;margin-bottom:10px;font-size:16px;color:var(--basalt);
+    min-height:56px;cursor:pointer;font-family:inherit;transition:border-color .15s,background .15s,transform .1s;
+  }
+  .opt:active{transform:scale(.985)}
+  .mark{flex:none;width:24px;height:24px;border:2px solid #C9C1B2;border-radius:50%;display:grid;place-items:center;background:#fff;transition:.15s}
+  .multi .mark{border-radius:7px}
+  .opt.on{border-color:var(--tangerine);background:var(--tangerine-l)}
+  .opt.on .mark{background:var(--tangerine);border-color:var(--tangerine)}
+  .opt.on .mark::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+  .opt.dim{opacity:.45}
+  textarea{
+    width:100%;min-height:200px;border:2px solid var(--line);border-radius:16px;padding:14px 16px;
+    font:inherit;font-size:16px;color:var(--basalt);background:#fff;resize:vertical;outline:none
+  }
+  textarea:focus{border-color:var(--ocean)}
+  .count{text-align:right;font-size:12px;color:var(--basalt-2);margin-top:6px}
+
+  /* language intro */
+  .hero{text-align:center;padding-top:16px}
+  .hero .emoji{font-size:64px;line-height:1}
+  .hero h1{font-size:28px;margin-top:10px}
+  .hero p{color:var(--basalt-2);margin:6px 0 26px;font-size:15px}
+  .hero .intro{background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin:14px 0 22px;text-align:left}
+  .hero .intro p{margin:0;font-size:14px;line-height:1.6;color:var(--basalt)}
+  .hero .intro p+p{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);color:var(--basalt-2)}
+  .hero .intro b{color:var(--tangerine-d)}
+  .hero p.choose{margin:0 0 12px}
+  .privacy{margin-top:14px;padding:12px 14px;background:var(--ocean-l);color:#16616F;border-radius:14px;font-size:13px;line-height:1.55}
+  .lang{justify-content:center;font-weight:700;font-size:18px;min-height:64px;border-color:var(--line)}
+  .lang:hover{border-color:var(--tangerine)}
+  .lang small{font-weight:400;color:var(--basalt-2);font-size:13px;margin-left:8px}
+
+  footer{
+    position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:520px;z-index:6;
+    padding:12px 20px max(14px,env(safe-area-inset-bottom));
+    background:linear-gradient(to top,var(--sand) 70%,rgba(251,247,240,0));
+    display:flex;gap:10px
+  }
+  footer.hidden{display:none}
+  .btn{flex:1;border:0;border-radius:16px;font:inherit;font-size:17px;font-weight:700;padding:16px;cursor:pointer;min-height:56px}
+  .btn.ghost{flex:0 0 32%;background:#fff;color:var(--basalt-2);border:2px solid var(--line)}
+  .btn.main{background:var(--tangerine);color:#fff;box-shadow:0 6px 16px rgba(245,138,31,.32)}
+  .btn.main:disabled{background:#E3D8C6;color:#fff;box-shadow:none;cursor:not-allowed}
+  .btn.main.submit{background:var(--ocean);box-shadow:0 6px 16px rgba(31,138,158,.3)}
+
+  /* thanks */
+  .thanks{text-align:center;padding-top:40px}
+  .thanks .emoji{font-size:80px;animation:pop .6s ease}
+  @keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+  .thanks h1{font-size:28px;margin-top:14px}
+  .thanks p{color:var(--basalt-2);font-size:16px}
+  .link{background:none;border:0;color:var(--ocean);font:inherit;text-decoration:underline;margin-top:22px;cursor:pointer;padding:10px}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header>
+    <div class="topline"><span class="brand">🍊 JEJU</span><span id="step"></span></div>
+    <div class="bar"><i id="fill"></i></div>
+  </header>
+  <main id="main"></main>
+  <footer id="foot" class="hidden">
+    <button class="btn ghost" id="prev"></button>
+    <button class="btn main" id="next"></button>
+  </footer>
+  <div class="wave" aria-hidden="true">
+    <svg viewBox="0 0 520 140" preserveAspectRatio="none">
+      <path d="M0 70 Q65 40 130 70 T260 70 T390 70 T520 70 V140 H0Z" fill="#CFEAF0"/>
+      <path d="M0 95 Q65 70 130 95 T260 95 T390 95 T520 95 V140 H0Z" fill="#9FD3DE"/>
+      <path d="M0 118 Q65 98 130 118 T260 118 T390 118 T520 118 V140 H0Z" fill="#6FB9C9"/>
+    </svg>
+  </div>
+</div>
+
+<script>
+const T = {
+  ko:{
+    htmlLang:"ko", introTitle:"제주 여행 경험 설문", introSub:"약 3분 · 9문항\n렌터카 없이 여행하는 분들을 위한 앱을 만들고 있어요.",
+    next:"다음", prev:"이전", submit:"제출하기", of:"/", single:"1개 선택", multi:"복수 선택", upTo:n=>`최대 ${n}개 선택`,
+    textHint:"불편한 경험이 없었다면 \"없음\"이라고 적어 주세요. (선택 사항)", placeholder:"예: 서귀포에서 버스를 기다리다가…",
+    thanksTitle:"감사합니다!", thanksMsg:"소중한 의견이 제주 여행자를 위한 앱에 반영됩니다.", again:"처음으로", parts:["기본 정보","여행 경험","자유 의견"],
+    q:[
+      {part:0,type:"single",t:"어느 지역에서 오셨나요?",o:["동아시아 (중국·일본·대만 등)","동남아시아","북미 (미국·캐나다)","유럽","기타"]},
+      {part:0,type:"single",t:"제주에서 가장 많이 이용한 이동수단은 무엇인가요?",o:["버스","택시","렌터카","도보","자전거 또는 스쿠터","투어 상품 (단체 버스·밴)","기타"]},
+      {part:1,type:"single",t:"제주 여행 중 불편했던 점이 있었다면, 그중 가장 큰 것은 무엇인가요?",o:["언어 소통","대중교통 이용","길 찾기","여행 정보 얻기","결제","환전·현금 인출","한국 휴대폰 번호를 요구하는 앱·서비스","기타","불편한 점 없었음"]},
+      {part:1,type:"single",t:"한국 휴대폰 번호가 없어서 앱이나 서비스를 이용하지 못한 적이 있나요?",o:["여러 번 있었다","한두 번 있었다","없었다","해당 앱·서비스를 써 본 적 없다"]},
+      {part:1,type:"multi",t:"제주에서 이동할 때 겪은 일을 모두 골라 주세요.",ex:[8],o:["버스 노선을 알기 어려웠다","버스 도착 시간을 알기 어려웠다","버스 배차 간격이 길어 오래 기다렸다","택시를 부르기 어려웠다","정류장 위치를 찾기 어려웠다","관광지 입구 위치를 찾기 어려웠다","교통카드를 사거나 충전하기 어려웠다","관광지 간 이동 시간을 예측하기 어려웠다","해당 없음"]},
+      {part:1,type:"multi",t:"제주에서 결제할 때 있었던 일을 모두 골라 주세요.",ex:[7],o:["해외 발급 카드가 거절되었다","교통카드 충전에 현금이 필요했다","현금 인출기를 찾기 어려웠다","환전소를 찾기 어려웠다","Apple Pay 등 간편결제를 쓸 수 없었다","키오스크에서 결제하기 어려웠다","기타","해당 없음"]},
+      {part:1,type:"single",t:"제주 여행 정보를 얻을 때 가장 많이 사용한 것은 무엇인가요?",o:["구글 지도","네이버 지도","카카오맵","SNS·동영상 플랫폼","블로그·온라인 커뮤니티","호텔 직원 또는 관광안내소","기타"]},
+      {part:1,type:"multi",max:2,t:"여행 앱에 있으면 도움이 될 것 같은 기능을 골라 주세요.",ex:[9],o:["다국어 버스 길 안내","다국어 택시 호출","한국 휴대폰 번호 없이 가입","해외 카드로 결제","교통카드 기능","관광지 입구·정류장의 정확한 위치 안내","이동 시간을 반영한 일정 추천","다국어 메뉴 보기","기타","필요한 기능 없음"]},
+      {part:2,type:"text",t:"제주 여행 중 겪은 가장 기억에 남는 불편한 경험을 구체적으로 적어 주세요. (언제, 어디서)"}
+    ]
+  },
+  en:{
+    htmlLang:"en", introTitle:"Jeju Travel Experience Survey", introSub:"About 3 minutes · 9 questions\nHelp us build an app for travelers without a rental car.",
+    next:"Next", prev:"Back", submit:"Submit", of:"/", single:"Select one", multi:"Select all that apply", upTo:n=>`Select up to ${n}`,
+    textHint:"If you had none, please write \"None.\" (optional)", placeholder:"e.g., I waited for a bus in Seogwipo…",
+    thanksTitle:"Thank you!", thanksMsg:"Your feedback will help shape an app for Jeju travelers.", again:"Back to start", parts:["About you","Your experience","Open question"],
+    q:[
+      {part:0,type:"single",t:"Where are you from?",o:["East Asia (China, Japan, Taiwan, etc.)","Southeast Asia","North America (USA, Canada)","Europe","Other"]},
+      {part:0,type:"single",t:"Which transportation did you use most in Jeju?",o:["Bus","Taxi","Rental car","Walking","Bicycle or scooter","Guided tour (group bus or van)","Other"]},
+      {part:1,type:"single",t:"If you had any inconvenience during your trip to Jeju, which was the biggest?",o:["Language barrier","Using public transport","Finding the way","Getting travel information","Making payments","Currency exchange or cash withdrawal","Apps or services requiring a Korean phone number","Other","No inconvenience"]},
+      {part:1,type:"single",t:"Were you ever unable to use an app or service because you did not have a Korean phone number?",o:["Several times","Once or twice","Never","I never tried such apps or services"]},
+      {part:1,type:"multi",t:"Which of these happened while you were getting around Jeju?",ex:[8],o:["Bus routes were hard to understand","Bus arrival times were hard to check","I waited a long time between buses","A taxi was hard to call","Bus stops were hard to find","Attraction entrances were hard to find","Buying or topping up a transit card was hard","Travel time between sights was hard to estimate","None of these"]},
+      {part:1,type:"multi",t:"Which of these happened when you paid for something in Jeju?",ex:[7],o:["My foreign-issued card was declined","I needed cash to top up a transit card","An ATM was hard to find","A currency exchange office was hard to find","Mobile payment (e.g., Apple Pay) was not accepted","Paying at a kiosk was hard","Other","None of these"]},
+      {part:1,type:"single",t:"What did you use most to get travel information in Jeju?",o:["Google Maps","Naver Map","KakaoMap","Social media or video platforms","Blogs or online communities","Hotel staff or a tourist information center","Other"]},
+      {part:1,type:"multi",max:2,t:"Which features would help you in a travel app?",ex:[9],o:["Multilingual bus directions","Multilingual taxi calling","Sign-up without a Korean phone number","Payment with a foreign card","Transit card function","Exact location of attraction entrances and bus stops","Itineraries that include travel time","Multilingual menus","Other","None needed"]},
+      {part:2,type:"text",t:"Please describe the most memorable inconvenience you experienced in Jeju, including when and where it happened."}
+    ]
+  }
+};
+
+const $ = id => document.getElementById(id);
+let lang = null, idx = -1; // -1 = language screen, 0..8 questions, 9 = thanks
+let answers = [];
+
+function L(){ return T[lang]; }
+
+function setProgress(){
+  const n = lang ? L().q.length : 9;
+  const done = idx < 0 ? 0 : Math.min(idx, n);
+  $("fill").style.width = (done / n * 100) + "%";
+  $("step").textContent = (lang && idx >= 0 && idx < n) ? `${idx+1} ${L().of} ${n}` : "";
+}
+
+function render(dir){
+  const main = $("main"), foot = $("foot");
+  document.documentElement.lang = lang ? L().htmlLang : "ko";
+  main.className = dir === "back" ? "back" : "";
+  setProgress();
+  window.scrollTo(0,0);
+
+  if (idx < 0) { // language select
+    foot.classList.add("hidden");
+    main.innerHTML = `<div class="screen hero">
+      <div class="emoji">🍊</div>
+      <h1>제주 여행 경험 설문<br><span style="font-size:20px;color:var(--basalt-2);font-weight:600">Jeju Travel Survey</span></h1>
+      <div class="intro">
+        <p>제주를 여행하는 분들이 이동·정보·결제·소통에서 어떤 경험을 하는지 알아보는 설문이에요. 렌터카 없이 여행하는 분들을 위한 앱을 만드는 데 큰 도움이 됩니다. <b>약 3분 · 9문항</b></p>
+        <p lang="en">This survey asks about your experience getting around, finding information, paying and communicating in Jeju. It will help us build an app for travelers without a rental car. <b>About 3 min · 9 questions</b></p>
+      </div>
+      <p class="choose">언어를 선택해 주세요<br>Please choose your language</p>
+      <button class="opt lang" data-l="ko">한국어<small>Korean</small></button>
+      <button class="opt lang" data-l="en">English<small>영어</small></button>
+      <div class="privacy">🔒 응답은 서비스 기획에만 쓰여요.<br>Your answers are used only for planning our service.</div>
+    </div>`;
+    main.querySelectorAll("[data-l]").forEach(b => b.onclick = () => {
+      lang = b.dataset.l; answers = L().q.map(q => q.type === "multi" ? [] : q.type === "text" ? "" : null);
+      idx = 0; render();
+    });
+    return;
+  }
+
+  if (idx >= L().q.length) { // thanks
+    foot.classList.add("hidden");
+    main.innerHTML = `<div class="screen thanks"><div class="emoji">🍊</div>
+      <h1>${L().thanksTitle}</h1><p>${L().thanksMsg}</p>
+      <button class="link" id="again">${L().again}</button></div>`;
+    $("again").onclick = () => { lang = null; idx = -1; render(); };
+    return;
+  }
+
+  const q = L().q[idx], a = answers[idx];
+  foot.classList.remove("hidden");
+  const last = idx === L().q.length - 1;
+  $("prev").textContent = L().prev;
+  $("next").textContent = last ? L().submit : L().next;
+  $("next").classList.toggle("submit", last);
+
+  let hint = q.type === "single" ? L().single : q.type === "text" ? L().textHint : (q.max ? L().upTo(q.max) : L().multi);
+  let body = "";
+  if (q.type === "text") {
+    body = `<textarea id="ta" maxlength="1000" placeholder="${L().placeholder}">${esc(a)}</textarea><div class="count"><span id="cnt">${a.length}</span> / 1000</div>`;
+  } else {
+    body = q.o.map((t,i)=>`<button class="opt ${q.type==="multi"?"multi":""}" data-i="${i}"><span class="mark"></span><span>${esc(t)}</span></button>`).join("");
+  }
+  main.innerHTML = `<div class="screen"><span class="part">${L().parts[q.part]}</span>
+    <h1>${esc(q.t)}</h1><p class="hint">${hint}</p>${body}</div>`;
+
+  if (q.type === "text") {
+    $("ta").oninput = e => { answers[idx] = e.target.value; $("cnt").textContent = e.target.value.length; };
+  } else {
+    main.querySelectorAll(".opt").forEach(b => b.onclick = () => pick(+b.dataset.i));
+    paint();
+  }
+  validate();
+}
+
+function pick(i){
+  const q = L().q[idx];
+  if (q.type === "single") { answers[idx] = i; }
+  else {
+    let s = answers[idx]; const ex = q.ex || [];
+    if (s.includes(i)) s = s.filter(x => x !== i);
+    else if (ex.includes(i)) s = [i];
+    else {
+      s = s.filter(x => !ex.includes(x));
+      if (q.max && s.length >= q.max) { return; }
+      s.push(i);
+    }
+    answers[idx] = s;
+  }
+  paint(); validate();
+}
+
+function paint(){
+  const q = L().q[idx], a = answers[idx];
+  document.querySelectorAll(".opt").forEach(b => {
+    const i = +b.dataset.i;
+    const on = q.type === "single" ? a === i : a.includes(i);
+    b.classList.toggle("on", on);
+    b.classList.toggle("dim", q.type === "multi" && q.max && !on && a.length >= q.max);
+  });
+}
+
+function validate(){
+  const q = L().q[idx], a = answers[idx];
+  const ok = q.type === "single" ? a !== null : q.type === "multi" ? a.length > 0 : true;
+  $("next").disabled = !ok;
+}
+
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+$("prev").onclick = () => { if (idx > 0) { idx--; render("back"); } else { idx = -1; render("back"); } };
+$("next").onclick = () => {
+  if ($("next").disabled) return;
+  if (idx === L().q.length - 1) save();
+  idx++; render();
+};
+
+function save(){
+  // 서버가 없으므로 이 기기의 브라우저(localStorage)에만 저장됩니다.
+  const rec = { time:new Date().toISOString(), lang, answers:L().q.map((q,i)=>({
+    q:q.t, a:q.type==="single" ? (answers[i]===null?null:q.o[answers[i]]) : q.type==="multi" ? answers[i].map(j=>q.o[j]) : answers[i]
+  }))};
+  try{
+    const all = JSON.parse(localStorage.getItem("jejuSurvey")||"[]"); all.push(rec);
+    localStorage.setItem("jejuSurvey", JSON.stringify(all));
+  }catch(e){}
+}
+
+render();
+</script>
+</body>
+</html>
