@@ -116,7 +116,7 @@ function render(d){
     const title = stripEn(q.title.replace(/^Q[\d-]+\.\s*/, ""));
     let body;
     if (q.type === "text") body = `<p style="margin:0;color:var(--gray)">주관식 답변 ${q.answered}건 접수 (원문은 비공개)</p>`;
-    else if (i === 0 || i === 5) body = donut(q);
+    else if (i === 0 || i === 5 || i === 11) body = donut(q);
     else body = bars(q);
     html += `<section class="card"><h2><span class="n">Q${num}</span>${esc(title)}</h2>${body}</section>`;
   });

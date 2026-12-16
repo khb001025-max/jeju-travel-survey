@@ -123,12 +123,12 @@
 <script>
 const T = {
   ko:{
-    htmlLang:"ko", introTitle:"제주 여행 경험 설문", introSub:"약 3분 · 9문항\n렌터카 없이 여행하는 분들을 위한 앱을 만들고 있어요.",
+    htmlLang:"ko", introTitle:"제주 여행 경험 설문", introSub:"약 3분 · 11문항\n렌터카 없이 여행하는 분들을 위한 앱을 만들고 있어요.",
     sending:"제출 중…", sendFail:"제출하지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.", seeResults:"결과 보기",
     rankHint:"눌러서 1순위, 2순위를 차례로 고르세요. 다시 누르면 취소돼요. ('불편한 점 없었음'은 단독 선택)",
     next:"다음", prev:"이전", submit:"제출하기", of:"/", single:"1개 선택", multi:"복수 선택", upTo:n=>`최대 ${n}개 선택`,
     textHint:"불편한 경험이 없었다면 \"없음\"이라고 적어 주세요. (선택 사항)", placeholder:"예: 서귀포에서 버스를 기다리다가…",
-    thanksTitle:"감사합니다!", thanksMsg:"소중한 의견이 제주 여행자를 위한 앱에 반영됩니다.", again:"처음으로", parts:["기본 정보","여행 경험","자유 의견"],
+    thanksTitle:"감사합니다!", thanksMsg:"소중한 의견이 제주 여행자를 위한 앱에 반영됩니다.", again:"처음으로", parts:["기본 정보","여행 경험","자유 의견","응답자 정보"],
     q:[
       {part:0,type:"single",t:"어느 지역에서 오셨나요?",o:["한국","동아시아 (중국·일본·대만 등)","동남아시아","북미 (미국·캐나다)","유럽","기타"]},
       {part:0,type:"rank",optional:true,secondNone:7,t:"제주에서 가장 많이 이용한 이동수단(1순위)과 그다음으로 많이 이용한 이동수단(2순위)을 골라 주세요.",hint:"눌러서 1순위, 2순위를 차례로 고르세요. 한 가지만 이용했다면 1순위만 골라도 돼요. 다시 누르면 취소돼요.",o:["버스","택시","렌터카","도보","자전거 또는 스쿠터","투어 상품 (단체 버스·밴)","기타"]},
@@ -138,16 +138,18 @@ const T = {
       {part:1,type:"multi",t:"제주에서 결제할 때 있었던 일을 모두 골라 주세요.",ex:[7],o:["해외 발급 카드가 거절되었다","교통카드 충전에 현금이 필요했다","현금 인출기를 찾기 어려웠다","환전소를 찾기 어려웠다","Apple Pay 등 간편결제를 쓸 수 없었다","키오스크에서 결제하기 어려웠다","기타","해당 없음"]},
       {part:1,type:"single",t:"제주 여행 정보를 얻을 때 가장 많이 사용한 것은 무엇인가요?",o:["구글 지도","네이버 지도","카카오맵","SNS·동영상 플랫폼","블로그·온라인 커뮤니티","호텔 직원 또는 관광안내소","기타"]},
       {part:1,type:"multi",max:2,t:"여행 앱에 있으면 도움이 될 것 같은 기능을 골라 주세요.",ex:[9],o:["다국어 버스 길 안내","다국어 택시 호출","한국 휴대폰 번호 없이 가입","해외 카드로 결제","교통카드 기능","관광지 입구·정류장의 정확한 위치 안내","이동 시간을 반영한 일정 추천","다국어 메뉴 보기","기타","필요한 기능 없음"]},
+      {part:3,type:"single",t:"연령대를 알려 주세요.",o:["19세 이하","20대","30대","40대","50대","60세 이상"]},
+      {part:3,type:"single",t:"성별을 알려 주세요.",o:["여성","남성","그 외","응답하고 싶지 않음"]},
       {part:2,type:"text",t:"제주 여행 중 겪은 가장 기억에 남는 불편한 경험을 구체적으로 적어 주세요. (언제, 어디서)"}
     ]
   },
   en:{
-    htmlLang:"en", introTitle:"Jeju Travel Experience Survey", introSub:"About 3 minutes · 9 questions\nHelp us build an app for travelers without a rental car.",
+    htmlLang:"en", introTitle:"Jeju Travel Experience Survey", introSub:"About 3 minutes · 11 questions\nHelp us build an app for travelers without a rental car.",
     sending:"Submitting…", sendFail:"Could not submit. Please check your connection and try again.", seeResults:"See results",
     rankHint:"Tap to choose your 1st, then 2nd. Tap again to undo. (\"No inconvenience\" is a standalone choice)",
     next:"Next", prev:"Back", submit:"Submit", of:"/", single:"Select one", multi:"Select all that apply", upTo:n=>`Select up to ${n}`,
     textHint:"If you had none, please write \"None.\" (optional)", placeholder:"e.g., I waited for a bus in Seogwipo…",
-    thanksTitle:"Thank you!", thanksMsg:"Your feedback will help shape an app for Jeju travelers.", again:"Back to start", parts:["About you","Your experience","Open question"],
+    thanksTitle:"Thank you!", thanksMsg:"Your feedback will help shape an app for Jeju travelers.", again:"Back to start", parts:["About you","Your experience","Open question","About you (last two)"],
     q:[
       {part:0,type:"single",t:"Where are you from?",o:["South Korea","East Asia (China, Japan, Taiwan, etc.)","Southeast Asia","North America (USA, Canada)","Europe","Other"]},
       {part:0,type:"rank",optional:true,secondNone:7,t:"Choose the transportation you used most in Jeju (1st) and the next most used (2nd).",hint:"Tap to choose your 1st, then 2nd. If you only used one, choosing just the 1st is fine. Tap again to undo.",o:["Bus","Taxi","Rental car","Walking","Bicycle or scooter","Guided tour (group bus or van)","Other"]},
@@ -157,6 +159,8 @@ const T = {
       {part:1,type:"multi",t:"Which of these happened when you paid for something in Jeju?",ex:[7],o:["My foreign-issued card was declined","I needed cash to top up a transit card","An ATM was hard to find","A currency exchange office was hard to find","Mobile payment (e.g., Apple Pay) was not accepted","Paying at a kiosk was hard","Other","None of these"]},
       {part:1,type:"single",t:"What did you use most to get travel information in Jeju?",o:["Google Maps","Naver Map","KakaoMap","Social media or video platforms","Blogs or online communities","Hotel staff or a tourist information center","Other"]},
       {part:1,type:"multi",max:2,t:"Which features would help you in a travel app?",ex:[9],o:["Multilingual bus directions","Multilingual taxi calling","Sign-up without a Korean phone number","Payment with a foreign card","Transit card function","Exact location of attraction entrances and bus stops","Itineraries that include travel time","Multilingual menus","Other","None needed"]},
+      {part:3,type:"single",t:"What is your age group?",o:["Under 20","20s","30s","40s","50s","60 or older"]},
+      {part:3,type:"single",t:"What is your gender?",o:["Female","Male","Other","Prefer not to say"]},
       {part:2,type:"text",t:"Please describe the most memorable inconvenience you experienced in Jeju, including when and where it happened."}
     ]
   }
@@ -178,7 +182,7 @@ const visibleIdx = () => L().q.map((_, i) => i).filter(visible);
 
 function setProgress(){
   const vis = lang ? visibleIdx() : [];
-  const n = lang ? vis.length : 9;
+  const n = lang ? vis.length : 11;
   const done = idx < 0 ? 0 : Math.min(vis.filter(i => i < idx).length, n);
   $("fill").style.width = (done / n * 100) + "%";
   $("step").textContent = (lang && idx >= 0 && idx < L().q.length) ? `${done+1} ${L().of} ${n}` : "";
@@ -197,8 +201,8 @@ function render(dir){
       <div class="emoji">🍊</div>
       <h1>제주 여행 경험 설문<br><span style="font-size:20px;color:var(--basalt-2);font-weight:600">Jeju Travel Survey</span></h1>
       <div class="intro">
-        <p>제주를 여행하는 분들이 이동·정보·결제·소통에서 어떤 경험을 하는지 알아보는 설문이에요. 렌터카 없이 여행하는 분들을 위한 앱을 만드는 데 큰 도움이 됩니다. <b>약 3분 · 9문항</b></p>
-        <p lang="en">This survey asks about your experience getting around, finding information, paying and communicating in Jeju. It will help us build an app for travelers without a rental car. <b>About 3 min · 9 questions</b></p>
+        <p>제주를 여행하는 분들이 이동·정보·결제·소통에서 어떤 경험을 하는지 알아보는 설문이에요. 렌터카 없이 여행하는 분들을 위한 앱을 만드는 데 큰 도움이 됩니다. <b>약 3분 · 11문항</b></p>
+        <p lang="en">This survey asks about your experience getting around, finding information, paying and communicating in Jeju. It will help us build an app for travelers without a rental car. <b>About 3 min · 11 questions</b></p>
       </div>
       <p class="choose">언어를 선택해 주세요<br>Please choose your language</p>
       <button class="opt lang" data-l="ko">한국어<small>Korean</small></button>
