@@ -92,6 +92,8 @@
   @keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
   .thanks h1{font-size:28px;margin-top:14px}
   .thanks p{color:var(--basalt-2);font-size:16px}
+  .errbox{margin-top:14px;padding:12px 14px;background:#fde7e5;color:#b3261e;border-radius:14px;font-size:14px}
+  a.link{display:inline-block;color:var(--ocean)}
   .link{background:none;border:0;color:var(--ocean);font:inherit;text-decoration:underline;margin-top:22px;cursor:pointer;padding:10px}
 </style>
 </head>
@@ -119,6 +121,7 @@
 const T = {
   ko:{
     htmlLang:"ko", introTitle:"제주 여행 경험 설문", introSub:"약 3분 · 9문항\n렌터카 없이 여행하는 분들을 위한 앱을 만들고 있어요.",
+    sending:"제출 중…", sendFail:"제출하지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.", seeResults:"결과 보기",
     next:"다음", prev:"이전", submit:"제출하기", of:"/", single:"1개 선택", multi:"복수 선택", upTo:n=>`최대 ${n}개 선택`,
     textHint:"불편한 경험이 없었다면 \"없음\"이라고 적어 주세요. (선택 사항)", placeholder:"예: 서귀포에서 버스를 기다리다가…",
     thanksTitle:"감사합니다!", thanksMsg:"소중한 의견이 제주 여행자를 위한 앱에 반영됩니다.", again:"처음으로", parts:["기본 정보","여행 경험","자유 의견"],
@@ -136,6 +139,7 @@ const T = {
   },
   en:{
     htmlLang:"en", introTitle:"Jeju Travel Experience Survey", introSub:"About 3 minutes · 9 questions\nHelp us build an app for travelers without a rental car.",
+    sending:"Submitting…", sendFail:"Could not submit. Please check your connection and try again.", seeResults:"See results",
     next:"Next", prev:"Back", submit:"Submit", of:"/", single:"Select one", multi:"Select all that apply", upTo:n=>`Select up to ${n}`,
     textHint:"If you had none, please write \"None.\" (optional)", placeholder:"e.g., I waited for a bus in Seogwipo…",
     thanksTitle:"Thank you!", thanksMsg:"Your feedback will help shape an app for Jeju travelers.", again:"Back to start", parts:["About you","Your experience","Open question"],
@@ -152,6 +156,9 @@ const T = {
     ]
   }
 };
+
+// 응답을 받는 구글 Apps Script 웹 앱 (구글 폼 + 응답 시트와 연결됨)
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbyA8GmC90sC2kZsHP5TQTEWq7HRXmvYc3yNU3J54QzZaXxROOKFYd1oajnHn5ketxD-Og/exec";
 
 const $ = id => document.getElementById(id);
 let lang = null, idx = -1; // -1 = language screen, 0..8 questions, 9 = thanks
@@ -198,6 +205,7 @@ function render(dir){
     foot.classList.add("hidden");
     main.innerHTML = `<div class="screen thanks"><div class="emoji">🍊</div>
       <h1>${L().thanksTitle}</h1><p>${L().thanksMsg}</p>
+      <a class="link" href="dashboard.html">${L().seeResults}</a><br>
       <button class="link" id="again">${L().again}</button></div>`;
     $("again").onclick = () => { lang = null; idx = -1; render(); };
     return;
@@ -265,11 +273,38 @@ function validate(){
 function esc(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
 
 $("prev").onclick = () => { if (idx > 0) { idx--; render("back"); } else { idx = -1; render("back"); } };
-$("next").onclick = () => {
+$("next").onclick = async () => {
   if ($("next").disabled) return;
-  if (idx === L().q.length - 1) save();
+  if (idx === L().q.length - 1) {
+    $("next").disabled = true; $("next").textContent = L().sending;
+    const ok = await submitAnswers();
+    if (!ok) {
+      $("next").disabled = false; $("next").textContent = L().submit;
+      showErr(L().sendFail);
+      return;
+    }
+  }
   idx++; render();
 };
+
+// 구글 폼(Apps Script 웹 앱)으로 응답 전송. 성공하면 true.
+async function submitAnswers(){
+  const payload = { lang, answers: L().q.map((q,i) =>
+    q.type === "multi" ? answers[i].slice().sort((a,b)=>a-b) : answers[i]) };
+  try{
+    const r = await fetch(ENDPOINT, { method:"POST",
+      headers:{ "Content-Type":"text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
+    const j = await r.json();
+    if (j.ok === true) { save(); return true; }
+    return false;
+  }catch(e){ return false; }
+}
+
+function showErr(t){
+  let e = document.getElementById("err");
+  if (!e) { e = document.createElement("div"); e.id = "err"; e.className = "errbox"; $("main").appendChild(e); }
+  e.textContent = t;
+}
 
 function save(){
   // 서버가 없으므로 이 기기의 브라우저(localStorage)에만 저장됩니다.

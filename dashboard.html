@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>제주 여행 경험 설문 · 실시간 결과</title>
+<style>
+  :root{--tangerine:#F58A1F;--tangerine-d:#D96F08;--tangerine-l:#FFF0DC;--ocean:#1F8A9E;--ocean-l:#E3F4F7;--basalt:#2B2F33;--gray:#6b7076;--line:#E4DED3;--sand:#FBF7F0;--canola:#F7D23E}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--sand);color:var(--basalt);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;line-height:1.5}
+  .wrap{max-width:760px;margin:0 auto;padding:0 18px 60px}
+  header{padding:26px 0 8px}
+  .brand{font-weight:800;color:var(--tangerine-d);letter-spacing:.03em}
+  h1{font-size:26px;margin:6px 0 4px;word-break:keep-all}
+  .sub{color:var(--gray);font-size:14px;margin:0}
+  .live{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--ocean);background:var(--ocean-l);padding:4px 10px;border-radius:99px;margin-top:10px}
+  .live i{width:8px;height:8px;border-radius:50%;background:#2fb170;animation:pulse 1.6s infinite}
+  .live.off i{background:#c9c1b2;animation:none}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(47,177,112,.6)}100%{box-shadow:0 0 0 9px rgba(47,177,112,0)}}
+  .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0}
+  @media(min-width:640px){.kpis{grid-template-columns:repeat(4,1fr)}}
+  .kpi{background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px}
+  .kpi.hot{background:var(--tangerine);border-color:var(--tangerine);color:#fff}
+  .kpi b{display:block;font-size:30px;line-height:1.1}
+  .kpi span{font-size:12px;opacity:.85}
+  .kpi small{display:block;font-size:12px;margin-top:2px}
+  .card{background:#fff;border:2px solid var(--line);border-radius:20px;padding:18px;margin-bottom:14px}
+  .card h2{font-size:16px;margin:0 0 14px;word-break:keep-all}
+  .n{display:inline-block;background:var(--tangerine-l);color:var(--tangerine-d);font-size:12px;font-weight:800;border-radius:8px;padding:1px 7px;margin-right:6px}
+  .row{margin-bottom:10px}
+  .lab{display:flex;justify-content:space-between;gap:10px;font-size:14px;margin-bottom:4px}
+  .lab em{font-style:normal;font-weight:700;white-space:nowrap}
+  .lab small{display:block;color:var(--gray);font-size:11px}
+  .track{height:12px;background:#F1EADD;border-radius:99px;overflow:hidden}
+  .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--ocean),#5fc0d0);transition:width .6s ease}
+  .row.top .fill{background:linear-gradient(90deg,var(--tangerine),var(--canola))}
+  .donutbox{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  .donut{width:130px;height:130px;border-radius:50%;flex:none;position:relative}
+  .donut::after{content:attr(data-c);position:absolute;inset:26px;background:#fff;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;text-align:center;line-height:1.2}
+  .legend{flex:1;min-width:180px;font-size:14px}
+  .legend div{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+  .legend i{width:12px;height:12px;border-radius:4px;flex:none}
+  .legend em{margin-left:auto;font-style:normal;font-weight:700}
+  .empty{text-align:center;padding:50px 10px;color:var(--gray)}
+  .empty b{display:block;font-size:44px}
+  footer{color:var(--gray);font-size:12px;text-align:center;margin-top:20px}
+  a{color:var(--ocean)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">🍊 JEJU</div>
+    <h1>제주 여행 경험 설문 · 실시간 결과</h1>
+    <p class="sub">외국인 여행자가 제주에서 겪은 이동·정보·결제·소통 경험</p>
+    <span class="live off" id="live"><i></i><span id="liveText">불러오는 중…</span></span>
+  </header>
+  <div id="app"></div>
+  <footer>10초마다 자동 갱신 · 개인 식별 정보와 주관식 원문은 공개하지 않아요 · <a href="survey.html">설문 참여하기</a></footer>
+</div>
+
+<script>
+// 응답이 쌓이는 구글 폼의 집계 API (Apps Script 웹 앱)
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbyA8GmC90sC2kZsHP5TQTEWq7HRXmvYc3yNU3J54QzZaXxROOKFYd1oajnHn5ketxD-Og/exec";
+const REFRESH_MS = 10000;
+const COLORS = ["#F58A1F","#1F8A9E","#F7D23E","#8C6F5A","#9FD3DE","#c9c1b2"];
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const stripEn = t => t.replace(/\s*\((?=[A-Za-z]).*\)\s*$/, "").trim();               // 제목 끝의 영어 괄호 제거
+const splitLabel = l => { const i = l.lastIndexOf(" / "); return i < 0 ? [l, ""] : [l.slice(0,i), l.slice(i+3)]; };
+const sum = q => q.options.reduce((a,o)=>a+o.count,0);
+const pct = (n,d) => d ? Math.round(n/d*100) : 0;
+
+function kpis(d){
+  const q = d.questions, q2 = q[1], q3 = q[2], q4 = q[3];
+  const s2 = sum(q2), s4 = sum(q4);
+  const noCar = s2 ? 100 - pct(q2.options[2].count, s2) : 0;      // 렌터카가 아닌 이동수단 비율
+  const blocked = pct(q4.options[0].count + q4.options[1].count, s4);
+  const top = q3.options.filter((_,i)=>i!==8).sort((a,b)=>b.count-a.count)[0];   // '불편 없음' 제외
+  return `<div class="kpis">
+    <div class="kpi hot"><b>${d.total}</b><span>총 응답</span></div>
+    <div class="kpi"><b>${noCar}%</b><span>렌터카 없이 이동</span></div>
+    <div class="kpi"><b>${blocked}%</b><span>한국 번호 때문에<br>이용 못 한 경험</span></div>
+    <div class="kpi"><b style="font-size:17px;margin-top:6px">${top && top.count ? esc(splitLabel(top.label)[0]) : "-"}</b><span>가장 큰 불편 1위</span></div>
+  </div>`;
+}
+
+function bars(q){
+  const base = q.type === "multi" ? Math.max(1, ...q.options.map(o=>o.count)) : Math.max(1, sum(q));
+  const max = Math.max(...q.options.map(o=>o.count));
+  return q.options.map(o => {
+    const [ko,en] = splitLabel(o.label);
+    const total = q.type === "multi" ? 0 : sum(q);
+    const w = q.type === "multi" ? o.count/base*100 : pct(o.count,total);
+    const right = q.type === "multi" ? o.count+"명" : pct(o.count,total)+"% · "+o.count;
+    return `<div class="row ${o.count===max && max>0?"top":""}">
+      <div class="lab"><span>${esc(ko)}<small>${esc(en)}</small></span><em>${right}</em></div>
+      <div class="track"><div class="fill" style="width:${w}%"></div></div></div>`;
+  }).join("");
+}
+
+function donut(q){
+  const total = sum(q); let acc = 0;
+  const stops = q.options.map((o,i)=>{ const a = total? acc/total*360 : 0; acc += o.count; const b = total? acc/total*360 : 0; return `${COLORS[i%6]} ${a}deg ${b}deg`; }).join(",");
+  const legend = q.options.map((o,i)=>`<div><i style="background:${COLORS[i%6]}"></i>${esc(splitLabel(o.label)[0])}<em>${pct(o.count,total)}%</em></div>`).join("");
+  return `<div class="donutbox"><div class="donut" data-c="${total}명" style="background:conic-gradient(${total?stops:"#F1EADD 0 360deg"})"></div><div class="legend">${legend}</div></div>`;
+}
+
+function render(d){
+  const app = document.getElementById("app");
+  if (!d.total) { app.innerHTML = `<div class="empty"><b>🍊</b>아직 응답이 없어요.<br>첫 응답이 들어오면 이곳에 바로 나타나요.</div>`; return; }
+  let html = kpis(d);
+  d.questions.forEach((q,i)=>{
+    const m = q.title.match(/^Q(\d+)\.\s*/); const num = m ? m[1] : i+1;
+    const title = stripEn(q.title.replace(/^Q\d+\.\s*/, ""));
+    let body;
+    if (q.type === "text") body = `<p style="margin:0;color:var(--gray)">주관식 답변 ${q.answered}건 접수 (원문은 비공개)</p>`;
+    else if (i === 0 || i === 3) body = donut(q);
+    else body = bars(q);
+    html += `<section class="card"><h2><span class="n">Q${num}</span>${esc(title)}</h2>${body}</section>`;
+  });
+  app.innerHTML = html;
+}
+
+async function load(){
+  const live = document.getElementById("live"), txt = document.getElementById("liveText");
+  try{
+    const r = await fetch(ENDPOINT, { cache:"no-store" });
+    const d = await r.json();
+    render(d);
+    live.classList.remove("off");
+    const t = new Date(d.updated);
+    txt.textContent = "실시간 · " + t.toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit",second:"2-digit"}) + " 갱신";
+  }catch(e){
+    live.classList.add("off"); txt.textContent = "연결 끊김 · 다시 시도 중";
+  }
+}
+load(); setInterval(load, REFRESH_MS);
+</script>
+</body>
+</html>
