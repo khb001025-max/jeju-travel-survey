@@ -72,8 +72,8 @@ const sum = q => q.options.reduce((a,o)=>a+o.count,0);
 const pct = (n,d) => d ? Math.round(n/d*100) : 0;
 
 function kpis(d){
-  // 순서: [0]Q1 [1]Q2 [2]Q3-1(1순위) [3]Q3-2(2순위) [4]Q4(한국 번호) …
-  const q = d.questions, q2 = q[1], q3 = q[2], q4 = q[4];
+  // 순서: [0]Q1 [1]Q2-1 [2]Q2-2 [3]Q3-1 [4]Q3-2 [5]Q4(한국 번호, 한국 응답자는 건너뜀) …
+  const q = d.questions, q2 = q[1], q3 = q[3], q4 = q[5];
   const s2 = sum(q2), s4 = sum(q4);
   const noCar = s2 ? 100 - pct(q2.options[2].count, s2) : 0;      // 렌터카가 아닌 이동수단 비율
   const blocked = pct(q4.options[0].count + q4.options[1].count, s4);
@@ -81,7 +81,7 @@ function kpis(d){
   return `<div class="kpis">
     <div class="kpi hot"><b>${d.total}</b><span>총 응답</span></div>
     <div class="kpi"><b>${noCar}%</b><span>렌터카 없이 이동</span></div>
-    <div class="kpi"><b>${blocked}%</b><span>한국 번호 때문에<br>이용 못 한 경험</span></div>
+    <div class="kpi"><b>${blocked}%</b><span>한국 번호 때문에<br>이용 못 한 경험<br>(외국인 응답 기준)</span></div>
     <div class="kpi"><b style="font-size:17px;margin-top:6px">${top && top.count ? esc(splitLabel(top.label)[0]) : "-"}</b><span>가장 큰 불편 1위</span></div>
   </div>`;
 }
@@ -116,7 +116,7 @@ function render(d){
     const title = stripEn(q.title.replace(/^Q[\d-]+\.\s*/, ""));
     let body;
     if (q.type === "text") body = `<p style="margin:0;color:var(--gray)">주관식 답변 ${q.answered}건 접수 (원문은 비공개)</p>`;
-    else if (i === 0 || i === 4) body = donut(q);
+    else if (i === 0 || i === 5) body = donut(q);
     else body = bars(q);
     html += `<section class="card"><h2><span class="n">Q${num}</span>${esc(title)}</h2>${body}</section>`;
   });
