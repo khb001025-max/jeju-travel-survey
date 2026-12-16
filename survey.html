@@ -14,7 +14,7 @@
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;height:100%}
   body{
-    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","PingFang SC","Microsoft YaHei","Hiragino Sans","Yu Gothic","Noto Sans CJK SC","Noto Sans JP",system-ui,sans-serif;
     background:var(--sand); color:var(--basalt); line-height:1.5;
   }
   .app{max-width:520px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;position:relative;overflow:hidden}
@@ -130,7 +130,7 @@ const T = {
     textHint:"불편한 경험이 없었다면 \"없음\"이라고 적어 주세요. (선택 사항)", placeholder:"예: 서귀포에서 버스를 기다리다가…",
     thanksTitle:"감사합니다!", thanksMsg:"소중한 의견이 제주 여행자를 위한 앱에 반영됩니다.", again:"처음으로", parts:["기본 정보","여행 경험","자유 의견","응답자 정보"],
     q:[
-      {part:0,type:"single",t:"어느 지역에서 오셨나요?",o:["한국","동아시아 (중국·일본·대만 등)","동남아시아","북미 (미국·캐나다)","유럽","기타"]},
+      {part:0,type:"single",t:"어느 지역에서 오셨나요?",o:["한국","일본","중국·중화권","북미권","동남아","유럽","아프리카","기타"]},
       {part:0,type:"rank",optional:true,secondNone:7,t:"제주에서 가장 많이 이용한 이동수단(1순위)과 그다음으로 많이 이용한 이동수단(2순위)을 골라 주세요.",hint:"눌러서 1순위, 2순위를 차례로 고르세요. 한 가지만 이용했다면 1순위만 골라도 돼요. 다시 누르면 취소돼요.",o:["버스","택시","렌터카","도보","자전거 또는 스쿠터","투어 상품 (단체 버스·밴)","기타"]},
       {part:1,type:"rank",none:8,t:"제주 여행 중 불편했던 점이 있었다면, 가장 큰 불편(1순위)과 그다음 불편(2순위)을 골라 주세요.",o:["언어 소통","대중교통 이용","길 찾기","여행 정보 얻기","결제","환전·현금 인출","한국 휴대폰 번호를 요구하는 앱·서비스","기타","불편한 점 없었음"]},
       {part:1,type:"single",skipForKorean:true,t:"한국 휴대폰 번호가 없어서 앱이나 서비스를 이용하지 못한 적이 있나요?",o:["여러 번 있었다","한두 번 있었다","없었다","해당 앱·서비스를 써 본 적 없다"]},
@@ -151,7 +151,7 @@ const T = {
     textHint:"If you had none, please write \"None.\" (optional)", placeholder:"e.g., I waited for a bus in Seogwipo…",
     thanksTitle:"Thank you!", thanksMsg:"Your feedback will help shape an app for Jeju travelers.", again:"Back to start", parts:["About you","Your experience","Open question","About you (last two)"],
     q:[
-      {part:0,type:"single",t:"Where are you from?",o:["South Korea","East Asia (China, Japan, Taiwan, etc.)","Southeast Asia","North America (USA, Canada)","Europe","Other"]},
+      {part:0,type:"single",t:"Where are you from?",o:["South Korea","Japan","China & Chinese-speaking regions","North America","Southeast Asia","Europe","Africa","Other"]},
       {part:0,type:"rank",optional:true,secondNone:7,t:"Choose the transportation you used most in Jeju (1st) and the next most used (2nd).",hint:"Tap to choose your 1st, then 2nd. If you only used one, choosing just the 1st is fine. Tap again to undo.",o:["Bus","Taxi","Rental car","Walking","Bicycle or scooter","Guided tour (group bus or van)","Other"]},
       {part:1,type:"rank",none:8,t:"If you had any inconvenience during your trip to Jeju, choose your biggest (1st) and next biggest (2nd).",o:["Language barrier","Using public transport","Finding the way","Getting travel information","Making payments","Currency exchange or cash withdrawal","Apps or services requiring a Korean phone number","Other","No inconvenience"]},
       {part:1,type:"single",skipForKorean:true,t:"Were you ever unable to use an app or service because you did not have a Korean phone number?",o:["Several times","Once or twice","Never","I never tried such apps or services"]},
@@ -162,6 +162,48 @@ const T = {
       {part:3,type:"single",t:"What is your age group?",o:["Under 20","20s","30s","40s","50s","60 or older"]},
       {part:3,type:"single",t:"What is your gender?",o:["Female","Male","Other","Prefer not to say"]},
       {part:2,type:"text",t:"Please describe the most memorable inconvenience you experienced in Jeju, including when and where it happened."}
+    ]
+  },
+  zh:{
+    htmlLang:"zh-Hans", introTitle:"济州旅行体验问卷", introSub:"约3分钟 · 11题\n我们正在开发一款面向不租车旅行者的应用。",
+    sending:"提交中…", sendFail:"提交失败,请检查网络后重试。", seeResults:"查看结果",
+    rankHint:"依次点击选择第1顺位、第2顺位,再次点击可取消。(“没有遇到不便”只能单独选择)",
+    next:"下一题", prev:"上一题", submit:"提交", of:"/", single:"单选", multi:"可多选", upTo:n=>`最多选${n}项`,
+    textHint:"如果没有,请写“无”。(选填)", placeholder:"例如:在西归浦等公交车时……",
+    thanksTitle:"谢谢您!", thanksMsg:"您的宝贵意见将用于改进济州旅行者应用。", again:"回到开头", parts:["基本信息","旅行体验","自由意见","受访者信息"],
+    q:[
+      {part:0,type:"single",t:"您来自哪里?",o:["韩国","日本","中国及华人地区","北美","东南亚","欧洲","非洲","其他"]},
+      {part:0,type:"rank",optional:true,secondNone:7,t:"请选择您在济州最常使用的交通方式(第1顺位)和其次常用的交通方式(第2顺位)。",hint:"依次点击选择第1、第2顺位。如果只使用过一种,只选第1顺位即可。再次点击可取消。",o:["公交车","出租车","租车","步行","自行车或电动车","旅游团(团体巴士/面包车)","其他"]},
+      {part:1,type:"rank",none:8,t:"在济州旅行中如果遇到不便,请选择最大的不便(第1顺位)和其次的不便(第2顺位)。",o:["语言沟通","使用公共交通","找路","获取旅行信息","支付","换汇·取现","需要韩国手机号的应用/服务","其他","没有遇到不便"]},
+      {part:1,type:"single",skipForKorean:true,t:"您是否曾因没有韩国手机号而无法使用应用或服务?",o:["多次","一两次","没有","从未尝试过这类应用/服务"]},
+      {part:1,type:"multi",t:"在济州出行时,您遇到过哪些情况?",ex:[8],o:["不容易看懂公交线路","不容易查到公交到站时间","公交间隔长,等了很久","不容易叫到出租车","不容易找到公交站","不容易找到景点入口","购买或充值交通卡很困难","难以估算景点之间的移动时间","以上均无"]},
+      {part:1,type:"multi",t:"在济州付款时,您遇到过哪些情况?",ex:[7],o:["外国发行的银行卡被拒","交通卡充值需要现金","不容易找到取款机","不容易找到换汇处","无法使用Apple Pay等移动支付","在自助机上付款很困难","其他","以上均无"]},
+      {part:1,type:"single",t:"获取济州旅行信息时,您最常使用什么?",o:["谷歌地图","Naver地图","KakaoMap","社交媒体/视频平台","博客/网络社区","酒店员工或游客咨询中心","其他"]},
+      {part:1,type:"multi",max:2,t:"旅行应用中有哪些功能会对您有帮助?",ex:[9],o:["多语言公交导航","多语言叫出租车","无需韩国手机号即可注册","使用外国银行卡付款","交通卡功能","景点入口·公交站的准确位置指引","结合移动时间的行程推荐","多语言菜单","其他","不需要任何功能"]},
+      {part:3,type:"single",t:"请问您的年龄段?",o:["19岁以下","20多岁","30多岁","40多岁","50多岁","60岁以上"]},
+      {part:3,type:"single",t:"请问您的性别?",o:["女","男","其他","不愿回答"]},
+      {part:2,type:"text",t:"请具体描述您在济州旅行中最难忘的不便经历。(何时、何地)"}
+    ]
+  },
+  ja:{
+    htmlLang:"ja", introTitle:"済州旅行体験アンケート", introSub:"約3分 · 11問\nレンタカーを使わない旅行者向けのアプリを作っています。",
+    sending:"送信中…", sendFail:"送信できませんでした。接続を確認してもう一度お試しください。", seeResults:"結果を見る",
+    rankHint:"タップして1位、2位の順に選んでください。もう一度タップで取り消せます。(「不便はなかった」は単独で選択)",
+    next:"次へ", prev:"戻る", submit:"送信する", of:"/", single:"1つ選択", multi:"複数選択可", upTo:n=>`最大${n}つまで選択`,
+    textHint:"なければ「なし」と書いてください。(任意)", placeholder:"例:西帰浦でバスを待っていたとき……",
+    thanksTitle:"ありがとうございました!", thanksMsg:"いただいたご意見は、済州の旅行者向けアプリに活かされます。", again:"最初に戻る", parts:["基本情報","旅行体験","自由意見","回答者情報"],
+    q:[
+      {part:0,type:"single",t:"どちらからお越しですか?",o:["韓国","日本","中国・中華圏","北米","東南アジア","ヨーロッパ","アフリカ","その他"]},
+      {part:0,type:"rank",optional:true,secondNone:7,t:"済州で最もよく利用した交通手段(1位)と、その次によく利用した交通手段(2位)を選んでください。",hint:"タップして1位、2位の順に選んでください。1つだけ利用した場合は1位だけで構いません。もう一度タップで取り消せます。",o:["バス","タクシー","レンタカー","徒歩","自転車またはスクーター","ツアー(団体バス・バン)","その他"]},
+      {part:1,type:"rank",none:8,t:"済州旅行中に不便なことがあった場合、最も大きな不便(1位)と次に大きな不便(2位)を選んでください。",o:["言葉・コミュニケーション","公共交通の利用","道探し","旅行情報の入手","支払い","両替・現金引き出し","韓国の携帯番号が必要なアプリ・サービス","その他","不便はなかった"]},
+      {part:1,type:"single",skipForKorean:true,t:"韓国の携帯番号がなくて、アプリやサービスを利用できなかったことはありますか?",o:["何度もあった","1〜2回あった","なかった","そのようなアプリ・サービスを使ったことがない"]},
+      {part:1,type:"multi",t:"済州で移動するときに経験したことをすべて選んでください。",ex:[8],o:["バスの路線が分かりにくかった","バスの到着時間が分かりにくかった","バスの間隔が長く、長時間待った","タクシーを呼びにくかった","バス停の場所が見つけにくかった","観光地の入口の場所が見つけにくかった","交通カードの購入やチャージが難しかった","観光地間の移動時間が予測しにくかった","当てはまるものはない"]},
+      {part:1,type:"multi",t:"済州で支払いをするときにあったことをすべて選んでください。",ex:[7],o:["海外発行のカードが拒否された","交通カードのチャージに現金が必要だった","ATMが見つけにくかった","両替所が見つけにくかった","Apple Payなどのモバイル決済が使えなかった","キオスクでの支払いが難しかった","その他","当てはまるものはない"]},
+      {part:1,type:"single",t:"済州の旅行情報を得るときに最もよく使ったものは何ですか?",o:["Googleマップ","Naver Map","KakaoMap","SNS・動画プラットフォーム","ブログ・オンラインコミュニティ","ホテルのスタッフまたは観光案内所","その他"]},
+      {part:1,type:"multi",max:2,t:"旅行アプリにあると役立ちそうな機能を選んでください。",ex:[9],o:["多言語バス案内","多言語タクシー配車","韓国の携帯番号なしで登録","海外カードで支払い","交通カード機能","観光地入口・バス停の正確な位置案内","移動時間を考慮した日程提案","多言語メニュー表示","その他","必要な機能はない"]},
+      {part:3,type:"single",t:"年齢層を教えてください。",o:["19歳以下","20代","30代","40代","50代","60歳以上"]},
+      {part:3,type:"single",t:"性別を教えてください。",o:["女性","男性","その他","回答しない"]},
+      {part:2,type:"text",t:"済州旅行中に経験した最も印象に残った不便な体験を具体的に書いてください。(いつ、どこで)"}
     ]
   }
 };
@@ -203,11 +245,15 @@ function render(dir){
       <div class="intro">
         <p>제주를 여행하는 분들이 이동·정보·결제·소통에서 어떤 경험을 하는지 알아보는 설문이에요. 렌터카 없이 여행하는 분들을 위한 앱을 만드는 데 큰 도움이 됩니다. <b>약 3분 · 11문항</b></p>
         <p lang="en">This survey asks about your experience getting around, finding information, paying and communicating in Jeju. It will help us build an app for travelers without a rental car. <b>About 3 min · 11 questions</b></p>
+        <p lang="zh-Hans">这是一份了解旅行者在济州出行、获取信息、支付和沟通体验的问卷,将用于开发面向不租车旅行者的应用。<b>约3分钟 · 11题</b></p>
+        <p lang="ja">済州での移動・情報収集・支払い・コミュニケーションの体験を伺うアンケートです。レンタカーを使わない旅行者向けのアプリづくりに役立てます。<b>約3分 · 11問</b></p>
       </div>
-      <p class="choose">언어를 선택해 주세요<br>Please choose your language</p>
+      <p class="choose">언어를 선택해 주세요<br>Please choose your language<br>请选择语言 · 言語を選んでください</p>
       <button class="opt lang" data-l="ko">한국어<small>Korean</small></button>
       <button class="opt lang" data-l="en">English<small>영어</small></button>
-      <div class="privacy">🔒 응답은 서비스 기획에만 쓰여요.<br>Your answers are used only for planning our service.</div>
+      <button class="opt lang" data-l="zh">简体中文<small>中文(简体)</small></button>
+      <button class="opt lang" data-l="ja">日本語<small>Japanese</small></button>
+      <div class="privacy">🔒 응답은 서비스 기획에만 쓰여요.<br>Your answers are used only for planning our service.<br>回答仅用于服务规划。 · 回答はサービス企画のみに使用します。</div>
     </div>`;
     main.querySelectorAll("[data-l]").forEach(b => b.onclick = () => {
       lang = b.dataset.l; answers = L().q.map(q => (q.type === "multi" || q.type === "rank") ? [] : q.type === "text" ? "" : null);

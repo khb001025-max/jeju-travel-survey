@@ -7,7 +7,7 @@
 <style>
   :root{--tangerine:#F58A1F;--tangerine-d:#D96F08;--tangerine-l:#FFF0DC;--ocean:#1F8A9E;--ocean-l:#E3F4F7;--basalt:#2B2F33;--gray:#6b7076;--line:#E4DED3;--sand:#FBF7F0;--canola:#F7D23E}
   *{box-sizing:border-box}
-  body{margin:0;background:var(--sand);color:var(--basalt);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;line-height:1.5}
+  body{margin:0;background:var(--sand);color:var(--basalt);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","PingFang SC","Microsoft YaHei","Hiragino Sans","Yu Gothic","Noto Sans CJK SC","Noto Sans JP",system-ui,sans-serif;line-height:1.5}
   .wrap{max-width:760px;margin:0 auto;padding:0 18px 60px}
   header{padding:26px 0 8px}
   .brand{font-weight:800;color:var(--tangerine-d);letter-spacing:.03em}
@@ -63,7 +63,7 @@
 // 응답이 쌓이는 구글 폼의 집계 API (Apps Script 웹 앱)
 const ENDPOINT = "https://script.google.com/macros/s/AKfycbyA8GmC90sC2kZsHP5TQTEWq7HRXmvYc3yNU3J54QzZaXxROOKFYd1oajnHn5ketxD-Og/exec";
 const REFRESH_MS = 10000;
-const COLORS = ["#F58A1F","#1F8A9E","#F7D23E","#8C6F5A","#9FD3DE","#c9c1b2"];
+const COLORS = ["#F58A1F","#1F8A9E","#F7D23E","#8C6F5A","#9FD3DE","#D6573C","#6C8E3F","#c9c1b2"];
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const stripEn = t => t.replace(/\s*\((?=[A-Za-z]).*\)\s*$/, "").trim();               // 제목 끝의 영어 괄호 제거
@@ -102,8 +102,8 @@ function bars(q){
 
 function donut(q){
   const total = sum(q); let acc = 0;
-  const stops = q.options.map((o,i)=>{ const a = total? acc/total*360 : 0; acc += o.count; const b = total? acc/total*360 : 0; return `${COLORS[i%6]} ${a}deg ${b}deg`; }).join(",");
-  const legend = q.options.map((o,i)=>`<div><i style="background:${COLORS[i%6]}"></i>${esc(splitLabel(o.label)[0])}<em>${pct(o.count,total)}%</em></div>`).join("");
+  const stops = q.options.map((o,i)=>{ const a = total? acc/total*360 : 0; acc += o.count; const b = total? acc/total*360 : 0; return `${COLORS[i%8]} ${a}deg ${b}deg`; }).join(",");
+  const legend = q.options.map((o,i)=>`<div><i style="background:${COLORS[i%8]}"></i>${esc(splitLabel(o.label)[0])}<em>${pct(o.count,total)}%</em></div>`).join("");
   return `<div class="donutbox"><div class="donut" data-c="${total}명" style="background:conic-gradient(${total?stops:"#F1EADD 0 360deg"})"></div><div class="legend">${legend}</div></div>`;
 }
 
